@@ -4,13 +4,13 @@ Welcome to the Fetch wiki — the native macOS yt-dlp frontend.
 
 ## App Screenshots
 
-| New Download | Queue | History |
+| New Download | Media Info + AI Suggestions | Stats Dashboard |
 |---|---|---|
-| ![New Download](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/new-download-view.png) | ![Queue](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/queue-view.png) | ![History](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/history-view.png) |
+| ![New Download](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/new-download-view.png) | ![Media Info](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/media-info-view.png) | ![Stats](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/stats-view.png) |
 
-| Presets | Settings |
-|---|---|
-| ![Presets](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/presets-view.png) | ![Settings](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/settings-view.png) |
+| Queue | History | Presets | Settings |
+|---|---|---|---|
+| ![Queue](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/queue-view.png) | ![History](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/history-view.png) | ![Presets](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/presets-view.png) | ![Settings](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/settings-view.png) |
 
 ## Pages
 
