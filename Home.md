@@ -2,6 +2,16 @@
 
 Welcome to the Fetch wiki — the native macOS yt-dlp frontend.
 
+## App Screenshots
+
+| New Download | Queue | History |
+|---|---|---|
+| ![New Download](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/new-download-view.png) | ![Queue](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/queue-view.png) | ![History](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/history-view.png) |
+
+| Presets | Settings |
+|---|---|
+| ![Presets](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/presets-view.png) | ![Settings](https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/settings-view.png) |
+
 ## Pages
 
 - [[Architecture]] — System design, concurrency model, data flow
