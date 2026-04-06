@@ -1,6 +1,8 @@
 # Fetch Wiki
 
-Welcome to the Fetch wiki — the native macOS yt-dlp frontend.
+Welcome to the Fetch wiki — a native macOS media toolkit wrapping yt-dlp + FFmpeg.
+
+**32 Swift files, 21 tests, 8 sidebar sections, 85+ commits.**
 
 ## App Screenshots
 
@@ -17,6 +19,19 @@ Welcome to the Fetch wiki — the native macOS yt-dlp frontend.
 - [[Architecture]] — System design, concurrency model, data flow
 - [[Getting Started]] — Build, install, and run
 - [[yt-dlp Integration]] — How Fetch wraps yt-dlp
+
+## Key Features
+
+- **FFmpeg Lab** — 8 operation panels for post-processing any media file
+- **Playlist Support** — auto-detect, 5 download modes, organized subfolders
+- **Transcript Support** — 158+ subtitle languages, SRT/VTT/ASS, auto-captions
+- **AI Export Presets** — Whisper-ready WAV, Vision AI frames, Music FLAC
+- **Apple Intelligence** — Spotlight indexing, Siri Shortcuts
+- **Media Library** — sort, filter, search, list+grid views
+- **Stats Dashboard** — Swift Charts analytics
+- **Scheduled Downloads** — queue for later with countdown timer
+- **Batch URLs** — JSON, text, file drops, smart parsing
+- **Premium UI** — gradient buttons, blue-tinted shadows, hover lift
 
 ## Quick Links
 
