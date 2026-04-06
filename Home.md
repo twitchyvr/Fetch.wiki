@@ -20,6 +20,7 @@ Welcome to the Fetch wiki — the native macOS yt-dlp frontend.
 
 ## Quick Links
 
+- [Website (GitHub Pages)](https://twitchyvr.github.io/Fetch/)
 - [README](https://github.com/twitchyvr/Fetch#readme)
 - [CONTRIBUTING](https://github.com/twitchyvr/Fetch/blob/main/CONTRIBUTING.md)
 - [CHANGELOG](https://github.com/twitchyvr/Fetch/blob/main/CHANGELOG.md)
