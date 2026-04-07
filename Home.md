@@ -1,8 +1,14 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/twitchyvr/Fetch/main/screenshots/app-icon.png" alt="Fetch app icon" width="160" height="160">
+</p>
+
 # Fetch Wiki
 
 Welcome to the Fetch wiki — a native macOS media toolkit wrapping yt-dlp + FFmpeg.
 
-**32 Swift files, 21 tests, 8 sidebar sections, 85+ commits.**
+**32 Swift files · 47 tests across 7 suites · 7 sidebar sections + FFmpeg Lab · 150+ commits.**
+
+**Latest beta:** [v0.2.1-beta.1](https://github.com/twitchyvr/Fetch/releases/tag/v0.2.1-beta.1) — code-signed, includes app icon, video detail view, sanitized errors, SwiftData indexes, and the macOS 15 (Sequoia) bump.
 
 ## App Screenshots
 
