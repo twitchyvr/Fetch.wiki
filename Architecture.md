@@ -2,7 +2,7 @@
 
 ## System Overview
 
-Fetch is a native macOS app (SwiftUI, Swift 6, macOS 14+) wrapping yt-dlp and FFmpeg. Zero external Swift dependencies.
+Fetch is a native macOS app (SwiftUI, Swift 6, macOS 15+) wrapping yt-dlp and FFmpeg. Zero external Swift dependencies.
 
 ```
 ┌─────────────────────────────────────────────────────┐

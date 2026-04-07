@@ -8,7 +8,7 @@ Or build from source:
 
 ## Prerequisites
 
-1. **macOS 14.0 (Sonoma)** or later
+1. **macOS 15.0 (Sequoia)** or later
 2. **Xcode 16+** with Swift 6 toolchain
 3. **XcodeGen**: `brew install xcodegen`
 4. **yt-dlp**: `brew install yt-dlp`
