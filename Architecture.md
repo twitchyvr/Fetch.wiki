@@ -9,7 +9,7 @@ Fetch is a native macOS app (SwiftUI, Swift 6, macOS 14+) wrapping yt-dlp and FF
 │                    FetchApp.swift                     │
 │  WindowGroup · MenuBarExtra · Settings · Commands    │
 ├─────────────┬───────────────────────┬───────────────┤
-│   Views (18) │    Services (9)       │  Models (3)   │
+│   Views (19) │    Services (9)       │  Models (3)   │
 │             │                       │               │
 │ ContentView │ YTDLPService (actor)  │ Download      │
 │ NewDownload │ FfmpegService (actor) │ Preset        │
@@ -20,7 +20,7 @@ Fetch is a native macOS app (SwiftUI, Swift 6, macOS 14+) wrapping yt-dlp and FF
 │ FFmpegLab   │ SpotlightService      │               │
 │ Presets     │ AppIntentsProvider    │               │
 │ Onboarding  │ TextAnalysisService   │               │
-│ + 9 more    │                       │               │
+│ + 10 more   │                       │               │
 └─────────────┴───────────────────────┴───────────────┘
 ```
 
