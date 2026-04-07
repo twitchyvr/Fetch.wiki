@@ -1,52 +1,82 @@
 # Architecture
 
+## System Overview
+
+Fetch is a native macOS app (SwiftUI, Swift 6, macOS 14+) wrapping yt-dlp and FFmpeg. Zero external Swift dependencies.
+
+```
+┌─────────────────────────────────────────────────────┐
+│                    FetchApp.swift                     │
+│  WindowGroup · MenuBarExtra · Settings · Commands    │
+├─────────────┬───────────────────────┬───────────────┤
+│   Views (18) │    Services (9)       │  Models (3)   │
+│             │                       │               │
+│ ContentView │ YTDLPService (actor)  │ Download      │
+│ NewDownload │ FfmpegService (actor) │ Preset        │
+│ Queue       │ DownloadManager       │ FormatOption  │
+│ History     │ ClipboardMonitor      │ + MediaInfo   │
+│ Library     │ NotificationService   │ + PlaylistInfo│
+│ Stats       │ URLParser             │               │
+│ FFmpegLab   │ SpotlightService      │               │
+│ Presets     │ AppIntentsProvider    │               │
+│ Onboarding  │ TextAnalysisService   │               │
+│ + 9 more    │                       │               │
+└─────────────┴───────────────────────┴───────────────┘
+```
+
 ## Concurrency Model
 
-Fetch uses Swift 6 strict concurrency throughout:
+| Component | Isolation | Why |
+|-----------|-----------|-----|
+| `YTDLPService` | `actor` | Process I/O must not block UI |
+| `FfmpegService` | `actor` | Same — async process execution |
+| `DownloadManager` | `@Observable @MainActor` | Drives UI, owns the queue |
+| `DownloadTask` | `@Observable @unchecked Sendable` | Transient state; properties copied to locals before crossing actor boundaries (#71) |
+| `ClipboardMonitor` | `@Observable @MainActor` | Reads NSPasteboard on main RunLoop |
+| `NotificationService` | `@MainActor` singleton | UNUserNotificationCenter |
+| `SpotlightService` | `@MainActor` singleton | CoreSpotlight indexing |
 
-| Component | Isolation | Role |
-|-----------|-----------|------|
-| `YTDLPService` | `actor` | All yt-dlp process execution. Never touches UI. |
-| `DownloadManager` | `@Observable @MainActor` | Download queue, bridges actor ↔ UI |
-| `DownloadTask` | `@Observable @unchecked Sendable` | Transient download state (not persisted) |
-| `ClipboardMonitor` | `@Observable @MainActor` | Pasteboard polling on RunLoop.main |
-| `NotificationService` | `@MainActor` singleton | UNUserNotificationCenter + Dock badge |
+## Security Architecture
+
+| Layer | Defense | Issue |
+|-------|---------|-------|
+| Process execution | `Process.arguments` array (no shell) | Never interpolates into shell strings |
+| URL validation | http/https only in fetchInfo() | #93 |
+| Path traversal | `sanitizeFilename()` + prefix check | #70 |
+| Dangerous flags | Deny-list: --exec, --batch-file, etc. | #94 |
+| Password handling | Warning label, recommend cookies | #75 |
+| Data races | Task properties copied before detached | #71 |
 
 ## Data Flow
 
 ```
 User pastes URL
-  → NewDownloadView calls manager.fetchMediaInfo()
-    → YTDLPService.getMediaInfo() runs `yt-dlp --dump-json`
-      → Returns MediaInfo + [FormatOption]
-  → User picks format, clicks Download
-    → DownloadManager.enqueue() creates DownloadTask
-      → processQueue() starts download if under concurrency limit
-        → YTDLPService.download() streams progress via callback
-          → DownloadTask updates (progress, speed, ETA)
-          → On completion: save to SwiftData, send notification, update badge
+  → fetchInfo() validates scheme (http/https only)
+  → Detects: search URL? → ytsearch → PlaylistPickerView
+  → Detects: playlist? → --flat-playlist → PlaylistPickerView
+  → Single video → --dump-json → MediaInfo → format picker
+  → User clicks Download
+  → DownloadManager.enqueue() → sanitizeFilename() for playlist paths
+  → processQueue() → startDownload() → YTDLPService.download()
+  → Progress via streamProcess() + readabilityHandler
+  → On complete: save to SwiftData, Spotlight index, notify, update badge
 ```
 
-## Process Management
+## Architectural Decision Records
 
-- `streamProcess()` uses `readabilityHandler` for async line-by-line output
-- `shell()` uses `terminationHandler` with `LockedValue<Data>` buffers — never blocks the thread pool
-- `onProcessStart` callback wires the `Process` handle into `DownloadTask.processHandle` for cancellation
-- `didResume` guard prevents double continuation resume
-- SIGTERM (exit code 15) treated as clean exit for user-initiated cancel
+### ADR-1: No App Sandbox
+**Decision:** Sandbox disabled in entitlements.
+**Reason:** `Process()` cannot execute arbitrary binaries (yt-dlp, ffmpeg) inside the sandbox.
+**Mitigation:** Binary paths validated via `isExecutableFile`, only known system locations checked.
 
-## Persistence
+### ADR-2: Zero External Dependencies
+**Decision:** No SPM packages. Everything uses system frameworks.
+**Reason:** Reduces supply chain risk, keeps bundle small (6MB), eliminates version conflicts.
 
-- **SwiftData** `@Model` classes: `Download` (history), `Preset` (saved configurations)
-- Models store raw types only (String, Int, Date) — enum wrappers via computed properties
-- `ModelContext` owned by the view hierarchy, passed to `DownloadManager` via `onAppear`
-- Explicit `context.save()` after history insert for crash safety
-- `savedTaskIDs` set prevents duplicate saves
+### ADR-3: XcodeGen for Project Generation
+**Decision:** `project.yml` is source of truth. `.xcodeproj` is generated.
+**Reason:** Avoids `.pbxproj` merge conflicts. `project.yml` is human-readable.
 
-## UI Architecture
-
-- `NavigationSplitView` with sidebar + detail
-- `SidebarSection` enum drives the detail view switch
-- `@Environment(DownloadManager.self)` flows the manager to all views
-- `AuroraView` uses `Canvas` + `TimelineView` at 30fps for animated backgrounds
-- `ShimmerProgressViewStyle` for traveling gradient on progress bars
+### ADR-4: AGPL-3.0 License
+**Decision:** Most restrictive widely-recognized open source license.
+**Reason:** Copyleft ensures derivatives remain open. Network use counts as distribution.
